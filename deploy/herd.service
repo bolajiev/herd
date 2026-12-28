@@ -1,0 +1,32 @@
+[Unit]
+Description=Herd — warm sandbox control plane for Virtax
+Documentation=https://github.com/boxd-sh/virtax
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=herd
+Group=herd
+WorkingDirectory=/opt/herd
+EnvironmentFile=/etc/herd/herd.env
+ExecStart=/usr/bin/node --no-warnings=ExperimentalWarning /opt/herd/src/main.ts
+Restart=always
+RestartSec=2
+TimeoutStopSec=20
+KillSignal=SIGTERM
+# State (SQLite) lives in HERD_DATA_DIR; only that directory needs to be writable.
+ReadWritePaths=/var/lib/herd
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

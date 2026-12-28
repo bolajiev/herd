@@ -1,0 +1,102 @@
+<template>
+  <style>
+    @font-face { font-family: "Bricolage Grotesque"; font-weight: 500 800; font-display: block; src: url("assets/fonts/bricolage-grotesque-500_800.woff2") format("woff2"); }
+    @font-face { font-family: "IBM Plex Sans"; font-weight: 400 600; font-display: block; src: url("assets/fonts/ibm-plex-sans.woff2") format("woff2"); }
+    @font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: block; src: url("assets/fonts/ibm-plex-mono-400.woff2") format("woff2"); }
+    * { box-sizing: border-box; }
+    #root {
+      position: absolute; inset: 0; overflow: hidden; background: #0d2824; color: #eef3f1;
+      font-family: "IBM Plex Sans", sans-serif;
+    }
+    .stage-video {
+      position: absolute !important; left: 0 !important; top: 0 !important; right: auto !important; bottom: auto !important;
+      width: 1680px !important; height: 945px !important; object-fit: fill; background: #0a1f1c; display: block;
+    }
+    .rail {
+      position: absolute; left: 1680px; top: 0; width: 240px; height: 945px; padding: 24px 20px 22px;
+      background: #0a231f; border-left: 1px solid rgba(238,243,241,.16);
+      display: flex; flex-direction: column;
+    }
+    .rail-brand { display: flex; align-items: center; gap: 9px; font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 34px; letter-spacing: -0.025em; line-height: 1; color: #f3f7f5; }
+    .rail-brand svg { width: 32px; height: 32px; flex: none; }
+    .rail-block { margin-top: 22px; padding-top: 14px; border-top: 1px solid rgba(238,243,241,.17); }
+    .rail-kicker { margin: 0 0 4px; font-size: 28px; font-weight: 600; line-height: 1.16; color: #f2b33d; letter-spacing: -0.005em; }
+    .rail-title { margin: 0; font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 31px; line-height: 1.1; letter-spacing: -0.022em; color: #f3f7f5; overflow-wrap: anywhere; }
+    .rail-note { margin-top: 18px; padding-top: 12px; border-top: 1px solid rgba(238,243,241,.17); font-size: 28px; line-height: 1.24; letter-spacing: -0.006em; color: #b3c8c2; }
+    .rail-note p { margin: 0 0 9px; }
+    .rail-note strong { color: #eef3f1; font-weight: 600; }
+    .rail-note code { font-family: "IBM Plex Mono", monospace; font-size: 28px; color: #e2ece9; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+    .rail-foot { margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(238,243,241,.17); }
+    .rail-foot p { margin: 0 0 4px; }
+    .rail-label { font-size: 28px; font-weight: 600; line-height: 1.16; color: #f2b33d; }
+    .rail-cmd { font-family: "IBM Plex Mono", monospace; font-size: 28px; line-height: 1.25; letter-spacing: -0.025em; color: #dbe8e4; overflow-wrap: anywhere; }
+    .band {
+      position: absolute; left: 0; top: 945px; width: 1920px; height: 135px; background: #0d2824;
+      border-top: 2px solid #f2b33d; overflow: hidden;
+    }
+    .cap { position: absolute; inset: 0; }
+    .cap-inner { position: absolute; left: 56px; right: 56px; top: 14px; }
+    .cap-title { margin: 0; font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 40px; line-height: 1.1; letter-spacing: -0.022em; color: #f3f7f5; }
+    .cap-sub { margin: 5px 0 0; font-size: 28px; line-height: 1.26; letter-spacing: -0.004em; color: #b9cec8; }
+  </style>
+  <div id="root" data-composition-id="terminal-b" data-width="1920" data-height="1080">
+    <video id="tb-video" class="clip stage-video" src="assets/terminal.mp4" data-start="0" data-duration="16.4" data-media-start="31.65" data-playback-rate="0.9" data-track-index="0" muted playsinline></video>
+    <aside class="rail">
+      <div class="rail-brand">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="13" width="5" height="15" rx="2.4" fill="#f2b33d"/><rect x="13.5" y="6" width="5" height="22" rx="2.4" fill="#7d97ff"/><rect x="23" y="17" width="5" height="11" rx="2.4" fill="#eef3f1"/><circle cx="6.5" cy="6.5" r="2.8" fill="#f2b33d"/></svg>
+        <span>Herd</span>
+      </div>
+      <div class="rail-block">
+        <p class="rail-kicker">Engine</p>
+        <p class="rail-title">Quotas, cleanup and metering</p>
+      </div>
+      <div class="rail-note">
+        <p><strong>Simulation via virtax/testing.</strong> Same gRPC protocol as a cluster.</p><p>SQLite holds state; reconcile makes Virtax agree.</p>
+      </div>
+      <div class="rail-foot">
+        <p class="rail-label">Verified</p>
+        <p class="rail-cmd">npm test<br>16 tests pass</p>
+      </div>
+    </aside>
+    <section class="band" aria-label="Caption">
+      <div id="tb-capclip-1" class="cap clip" data-start="0.1" data-duration="4.4" data-track-index="1">
+        <div class="cap-inner" id="tb-cap-1">
+          <p class="cap-title">Hard limits, separate walls</p>
+          <p class="cap-sub">Second sandbox: HTTP 429. Cross-tenant read: HTTP 404.</p>
+        </div>
+      </div>
+      <div id="tb-capclip-2" class="cap clip" data-start="4.55" data-duration="5.75" data-track-index="1">
+        <div class="cap-inner" id="tb-cap-2">
+          <p class="cap-title">Idle sleeps. TTL deletes.</p>
+          <p class="cap-sub">TTL removes the machine, its disks and its network; history stays.</p>
+        </div>
+      </div>
+      <div id="tb-capclip-3" class="cap clip" data-start="10.35" data-duration="3.4" data-track-index="1">
+        <div class="cap-inner" id="tb-cap-3">
+          <p class="cap-title">Orphans found by label</p>
+          <p class="cap-sub">Only unknown herd-labelled resources are removed.</p>
+        </div>
+      </div>
+      <div id="tb-capclip-4" class="cap clip" data-start="13.8" data-duration="2.48" data-track-index="1">
+        <div class="cap-inner" id="tb-cap-4">
+          <p class="cap-title">Usage by state, in Prometheus</p>
+          <p class="cap-sub">vCPU, memory and disk by state.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#tb-cap-1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 0.1);
+    tl.to("#tb-cap-1", { opacity: 0, y: -8, duration: 0.24, ease: "power2.in" }, 4.23);
+    tl.fromTo("#tb-cap-2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 4.55);
+    tl.to("#tb-cap-2", { opacity: 0, y: -8, duration: 0.24, ease: "power2.in" }, 10.03);
+    tl.fromTo("#tb-cap-3", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 10.35);
+    tl.to("#tb-cap-3", { opacity: 0, y: -8, duration: 0.24, ease: "power2.in" }, 13.48);
+    tl.fromTo("#tb-cap-4", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 13.8);
+    tl.to("#tb-cap-4", { opacity: 0, y: -8, duration: 0.24, ease: "power2.in" }, 16.01);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["terminal-b"] = tl;
+  </script>
+</template>

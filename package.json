@@ -1,0 +1,34 @@
+{
+  "name": "herd",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Warm, isolated AI sandboxes on Virtax: a self-hosted sandbox control plane with forkable checkpoints, warm pools, quotas, egress isolation and metering.",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node --no-warnings=ExperimentalWarning src/main.ts",
+    "dev": "node --no-warnings=ExperimentalWarning --watch src/main.ts",
+    "demo": "node --no-warnings=ExperimentalWarning scripts/demo.ts",
+    "test": "node --no-warnings=ExperimentalWarning --test --test-concurrency=1 test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm test",
+    "herd": "node --no-warnings=ExperimentalWarning src/cli.ts",
+    "demo:server": "node --no-warnings=ExperimentalWarning scripts/demo-server.ts",
+    "test:browser": "node scripts/browser-test.mjs",
+    "smoke:cluster": "node --no-warnings=ExperimentalWarning scripts/cluster-smoke.ts"
+  },
+  "dependencies": {
+    "virtax": "0.1.24"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^5.9.0"
+  },
+  "bin": {
+    "herd": "./bin/herd"
+  }
+}

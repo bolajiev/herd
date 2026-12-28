@@ -1,0 +1,92 @@
+<template>
+  <style>
+    @font-face { font-family: "Bricolage Grotesque"; font-weight: 500 800; font-display: block; src: url("assets/fonts/bricolage-grotesque-500_800.woff2") format("woff2"); }
+    @font-face { font-family: "IBM Plex Sans"; font-weight: 400 600; font-display: block; src: url("assets/fonts/ibm-plex-sans.woff2") format("woff2"); }
+    @font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: block; src: url("assets/fonts/ibm-plex-mono-400.woff2") format("woff2"); }
+    #root {
+      position: absolute; inset: 0; overflow: hidden; background-color: #eef3f1; color: #0f2a26;
+      font-family: "IBM Plex Sans", sans-serif;
+      background-image:
+        linear-gradient(rgba(15,42,38,.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15,42,38,.055) 1px, transparent 1px);
+      background-size: 72px 72px; background-position: -1px -1px;
+    }
+    #end-stage { position: absolute; inset: 0; }
+    #lockup { position: absolute; left: 106px; top: 72px; display: flex; align-items: center; gap: 26px; }
+    #end-mark { width: 118px; height: 118px; flex: none; transform-origin: 30% 70%; }
+    #word-mask { overflow: hidden; padding: 6px 12px 16px 0; margin: -6px 0 -16px; }
+    #word { display: block; font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 190px; line-height: 0.86; letter-spacing: -0.055em; color: #0f2a26; }
+    #end-tagline { position: absolute; left: 112px; top: 282px; margin: 0; width: 1500px; font-family: "Bricolage Grotesque", sans-serif; font-weight: 600; font-size: 66px; line-height: 1.08; letter-spacing: -0.032em; color: #12302b; }
+    #end-tagline .dim { color: #56706a; }
+    #tag-rule { position: absolute; left: 114px; top: 464px; width: 860px; height: 5px; background: #f2b33d; transform-origin: 0 50%; }
+    #ledger { position: absolute; left: 114px; right: 106px; top: 512px; }
+    .ledger-row { display: grid; grid-template-columns: 300px 1fr; gap: 30px; align-items: baseline; padding: 20px 0 19px; border-top: 1px solid rgba(15,42,38,.2); }
+    .ledger-row:last-child { border-bottom: 1px solid rgba(15,42,38,.2); }
+    .ledger-label { font-size: 28px; font-weight: 600; color: #4f6a64; letter-spacing: -0.005em; }
+    .ledger-value { font-size: 32px; line-height: 1.28; color: #0f2a26; letter-spacing: -0.012em; }
+    .ledger-value strong { font-weight: 600; }
+    .ledger-value code { font-family: "IBM Plex Mono", monospace; font-size: 28px; letter-spacing: -0.03em; background: rgba(15,42,38,.075); padding: 2px 7px; border-radius: 2px; }
+    #end-foot { position: absolute; left: 114px; right: 106px; bottom: 30px; display: flex; justify-content: space-between; align-items: center; gap: 36px; font-size: 28px; line-height: 1.22; letter-spacing: -0.008em; color: #4f6a64; }
+    #end-foot strong { color: #0f2a26; font-weight: 600; }
+    #end-foot .right { text-align: right; }
+  </style>
+  <div id="root" data-composition-id="end" data-width="1920" data-height="1080">
+    <div id="end-stage" class="clip" data-start="0" data-duration="7.5" data-track-index="0">
+      <div id="lockup">
+        <svg id="end-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="13" width="5" height="15" rx="2.4" fill="#f2b33d"/><rect x="13.5" y="6" width="5" height="22" rx="2.4" fill="#2b4bea"/><rect x="23" y="17" width="5" height="11" rx="2.4" fill="#0f2a26"/><circle cx="6.5" cy="6.5" r="2.8" fill="#f2b33d"/></svg>
+        <div id="word-mask"><span id="word">Herd</span></div>
+      </div>
+
+      <p id="end-tagline">Warm, isolated AI sandboxes<br><span class="dim">built on Virtax primitives.</span></p>
+      <div id="tag-rule" aria-hidden="true"></div>
+
+      <div id="ledger">
+        <div class="ledger-row" id="row-1">
+          <div class="ledger-label">Integration tests</div>
+          <div class="ledger-value"><strong>16 passing</strong> over real HTTP and the gRPC wire protocol</div>
+        </div>
+        <div class="ledger-row" id="row-2">
+          <div class="ledger-label">Tests cover</div>
+          <div class="ledger-value">warm claims, cold clones, egress, checkpoints, forks, quota, metering, crash recovery</div>
+        </div>
+        <div class="ledger-row" id="row-3">
+          <div class="ledger-label">Virtax SDK</div>
+          <div class="ledger-value">official <strong>virtax 0.1.24</strong> / machines, disks, points, networks</div>
+        </div>
+        <div class="ledger-row" id="row-4">
+          <div class="ledger-label">Run it</div>
+          <div class="ledger-value"><code>npm run demo</code> &nbsp;or&nbsp; <code>VIRTAX_API=… npm start</code></div>
+        </div>
+      </div>
+
+      <div id="end-foot">
+        <div><strong>Herd 0.1.0</strong> / Apache-2.0 / warm sandboxes on Virtax</div>
+        <div class="right">Simulation footage via <strong>virtax/testing</strong>.<br>Real mode: <strong>VIRTAX_API=… npm start</strong></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    gsap.set("#end-mark", { scale: 0.84 });
+    gsap.set("#word", { xPercent: -104 });
+    gsap.set("#end-tagline", { opacity: 0, y: 20 });
+    gsap.set("#tag-rule", { scaleX: 0 });
+    gsap.set(".ledger-row", { opacity: 0, x: 26 });
+    gsap.set("#end-foot", { opacity: 0 });
+
+    tl.to("#end-mark", { scale: 1, duration: 0.55, ease: "back.out(1.7)" }, 0.04)
+      .to("#word", { xPercent: 0, duration: 0.65, ease: "power4.out" }, 0.10)
+      .to("#end-tagline", { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.50)
+      .to("#tag-rule", { scaleX: 1, duration: 0.6, ease: "power3.out" }, 0.64)
+      .to("#row-1", { opacity: 1, x: 0, duration: 0.42, ease: "power2.out" }, 0.84)
+      .to("#row-2", { opacity: 1, x: 0, duration: 0.42, ease: "power2.out" }, 0.99)
+      .to("#row-3", { opacity: 1, x: 0, duration: 0.42, ease: "power2.out" }, 1.14)
+      .to("#row-4", { opacity: 1, x: 0, duration: 0.42, ease: "power2.out" }, 1.29)
+      .to("#end-foot", { opacity: 1, duration: 0.46, ease: "power2.out" }, 1.50)
+      .to("#tag-rule", { scaleX: 0.62, duration: 0.5, yoyo: true, repeat: 1, ease: "sine.inOut" }, 4.55)
+      .to("#end-foot", { opacity: 0.82, duration: 0.4, yoyo: true, repeat: 1, ease: "sine.inOut" }, 5.0);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["end"] = tl;
+  </script>
+</template>

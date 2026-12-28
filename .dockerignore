@@ -1,0 +1,9 @@
+node_modules
+data
+docs
+recordings
+demo-output
+.git
+test
+scripts
+*.log

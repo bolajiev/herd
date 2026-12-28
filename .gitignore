@@ -1,0 +1,9 @@
+node_modules/
+data/
+*.db
+*.db-shm
+*.db-wal
+demo-output/
+recordings/
+.DS_Store
+herd-demo/.hyperframes/

@@ -1,0 +1,110 @@
+<template>
+  <style>
+    @font-face { font-family: "Bricolage Grotesque"; font-weight: 500 800; font-display: block; src: url("assets/fonts/bricolage-grotesque-500_800.woff2") format("woff2"); }
+    @font-face { font-family: "IBM Plex Sans"; font-weight: 400 600; font-display: block; src: url("assets/fonts/ibm-plex-sans.woff2") format("woff2"); }
+    @font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: block; src: url("assets/fonts/ibm-plex-mono-400.woff2") format("woff2"); }
+    * { box-sizing: border-box; }
+    #root {
+      position: absolute; inset: 0; overflow: hidden; background: #0d2824; color: #eef3f1;
+      font-family: "IBM Plex Sans", sans-serif;
+    }
+    .stage-video {
+      position: absolute !important; left: 0 !important; top: 0 !important; right: auto !important; bottom: auto !important;
+      width: 1680px !important; height: 945px !important; object-fit: fill; background: #0a1f1c; display: block;
+    }
+    .rail {
+      position: absolute; left: 1680px; top: 0; width: 240px; height: 945px; padding: 24px 20px 22px;
+      background: #0a231f; border-left: 1px solid rgba(238,243,241,.16);
+      display: flex; flex-direction: column;
+    }
+    .rail-brand { display: flex; align-items: center; gap: 9px; font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 34px; letter-spacing: -0.025em; line-height: 1; color: #f3f7f5; }
+    .rail-brand svg { width: 32px; height: 32px; flex: none; }
+    .rail-block { margin-top: 22px; padding-top: 14px; border-top: 1px solid rgba(238,243,241,.17); }
+    .rail-kicker { margin: 0 0 4px; font-size: 28px; font-weight: 600; line-height: 1.16; color: #f2b33d; letter-spacing: -0.005em; }
+    .rail-title { margin: 0; font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 31px; line-height: 1.1; letter-spacing: -0.022em; color: #f3f7f5; overflow-wrap: anywhere; }
+    .rail-note { margin-top: 18px; padding-top: 12px; border-top: 1px solid rgba(238,243,241,.17); font-size: 28px; line-height: 1.24; letter-spacing: -0.006em; color: #b3c8c2; }
+    .rail-note p { margin: 0 0 9px; }
+    .rail-note strong { color: #eef3f1; font-weight: 600; }
+    .rail-note code { font-family: "IBM Plex Mono", monospace; font-size: 28px; color: #e2ece9; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+    .rail-foot { margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(238,243,241,.17); }
+    .rail-foot p { margin: 0 0 4px; }
+    .rail-label { font-size: 28px; font-weight: 600; line-height: 1.16; color: #f2b33d; }
+    .rail-cmd { font-family: "IBM Plex Mono", monospace; font-size: 28px; line-height: 1.25; letter-spacing: -0.025em; color: #dbe8e4; overflow-wrap: anywhere; }
+    .band {
+      position: absolute; left: 0; top: 945px; width: 1920px; height: 135px; background: #0d2824;
+      border-top: 2px solid #f2b33d; overflow: hidden;
+    }
+    .cap { position: absolute; inset: 0; }
+    .cap-inner { position: absolute; left: 56px; right: 56px; top: 14px; }
+    .cap-title { margin: 0; font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 40px; line-height: 1.1; letter-spacing: -0.022em; color: #f3f7f5; }
+    .cap-sub { margin: 5px 0 0; font-size: 28px; line-height: 1.26; letter-spacing: -0.004em; color: #b9cec8; }
+  </style>
+  <div id="root" data-composition-id="terminal-a" data-width="1920" data-height="1080">
+    <video id="ta-video" class="clip stage-video" src="assets/terminal.mp4" data-start="0" data-duration="21.7" data-media-start="4.5" data-playback-rate="1.25" data-track-index="0" muted playsinline></video>
+    <aside class="rail">
+      <div class="rail-brand">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="13" width="5" height="15" rx="2.4" fill="#f2b33d"/><rect x="13.5" y="6" width="5" height="22" rx="2.4" fill="#7d97ff"/><rect x="23" y="17" width="5" height="11" rx="2.4" fill="#eef3f1"/><circle cx="6.5" cy="6.5" r="2.8" fill="#f2b33d"/></svg>
+        <span>Herd</span>
+      </div>
+      <div class="rail-block">
+        <p class="rail-kicker">CLI and API</p>
+        <p class="rail-title">Warm pools, claims and forks</p>
+      </div>
+      <div class="rail-note">
+        <p><strong>Simulation via virtax/testing.</strong> Same gRPC protocol as a cluster.</p><p>Commands run locally, not in VMs.</p>
+      </div>
+      <div class="rail-foot">
+        <p class="rail-label">Real cluster</p>
+        <p class="rail-cmd">VIRTAX_API=…<br>npm start</p>
+      </div>
+    </aside>
+    <section class="band" aria-label="Caption">
+      <div id="ta-capclip-1" class="cap clip" data-start="0.1" data-duration="3.85" data-track-index="1">
+        <div class="cap-inner" id="ta-cap-1">
+          <p class="cap-title">Bake once. Claim warm.</p>
+          <p class="cap-sub">A pinned point with memory, and two pre-booted machines.</p>
+        </div>
+      </div>
+      <div id="ta-capclip-2" class="cap clip" data-start="4.0" data-duration="3.6" data-track-index="1">
+        <div class="cap-inner" id="ta-cap-2">
+          <p class="cap-title">Three agents at once</p>
+          <p class="cap-sub">Two warm claims, one cold clone, three private networks.</p>
+        </div>
+      </div>
+      <div id="ta-capclip-3" class="cap clip" data-start="7.65" data-duration="3.75" data-track-index="1">
+        <div class="cap-inner" id="ta-cap-3">
+          <p class="cap-title">Commands in, results out</p>
+          <p class="cap-sub">Python runs; stdout, exit code and files round-trip.</p>
+        </div>
+      </div>
+      <div id="ta-capclip-4" class="cap clip" data-start="11.45" data-duration="4.5" data-track-index="1">
+        <div class="cap-inner" id="ta-cap-4">
+          <p class="cap-title">Asleep in storage, awake on command</p>
+          <p class="cap-sub">A command wakes the sandbox on another worker.</p>
+        </div>
+      </div>
+      <div id="ta-capclip-5" class="cap clip" data-start="16.0" data-duration="5.55" data-track-index="1">
+        <div class="cap-inner" id="ta-cap-5">
+          <p class="cap-title">Checkpoint with memory. Fork a new machine.</p>
+          <p class="cap-sub">The pinned point becomes its own sandbox with a fresh network.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ta-cap-1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 0.1);
+    tl.to("#ta-cap-1", { opacity: 0, y: -8, duration: 0.24, ease: "power2.in" }, 3.68);
+    tl.fromTo("#ta-cap-2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 4.0);
+    tl.to("#ta-cap-2", { opacity: 0, y: -8, duration: 0.24, ease: "power2.in" }, 7.33);
+    tl.fromTo("#ta-cap-3", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 7.65);
+    tl.to("#ta-cap-3", { opacity: 0, y: -8, duration: 0.24, ease: "power2.in" }, 11.13);
+    tl.fromTo("#ta-cap-4", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 11.45);
+    tl.to("#ta-cap-4", { opacity: 0, y: -8, duration: 0.24, ease: "power2.in" }, 15.68);
+    tl.fromTo("#ta-cap-5", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 16.0);
+    tl.to("#ta-cap-5", { opacity: 0, y: -8, duration: 0.24, ease: "power2.in" }, 21.28);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["terminal-a"] = tl;
+  </script>
+</template>

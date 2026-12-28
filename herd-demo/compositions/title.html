@@ -1,0 +1,113 @@
+<template>
+  <style>
+    @font-face { font-family: "Bricolage Grotesque"; font-weight: 500 800; font-display: block; src: url("assets/fonts/bricolage-grotesque-500_800.woff2") format("woff2"); }
+    @font-face { font-family: "IBM Plex Sans"; font-weight: 400 600; font-display: block; src: url("assets/fonts/ibm-plex-sans.woff2") format("woff2"); }
+    @font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: block; src: url("assets/fonts/ibm-plex-mono-400.woff2") format("woff2"); }
+    #root {
+      position: absolute; inset: 0; overflow: hidden;
+      background-color: #0d2824;
+      background-image:
+        linear-gradient(rgba(238,243,241,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(238,243,241,.05) 1px, transparent 1px);
+      background-size: 72px 72px; background-position: -1px -1px;
+      color: #eef3f1; font-family: "IBM Plex Sans", sans-serif;
+    }
+    #title-brand { position: absolute; left: 110px; top: 92px; display: flex; align-items: center; gap: 16px; }
+    #title-brand svg { width: 46px; height: 46px; }
+    #title-brand .word { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 38px; letter-spacing: -0.025em; line-height: 1; }
+    #title-brand .sub { margin-left: 12px; padding-left: 20px; border-left: 1px solid rgba(238,243,241,.22); font-size: 28px; color: #a9c0ba; letter-spacing: -0.005em; }
+    #headline { position: absolute; left: 102px; top: 190px; margin: 0; font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 128px; line-height: 0.95; letter-spacing: -0.045em; color: #f3f7f5; }
+    .line-mask { display: block; overflow: hidden; padding: 0 10px 10px 0; margin-bottom: -8px; }
+    .line { display: block; will-change: transform; }
+    #subcopy { position: absolute; left: 112px; top: 612px; width: 850px; margin: 0; font-size: 30px; line-height: 1.45; color: #bccfca; letter-spacing: -0.002em; }
+    #subcopy strong { color: #eef3f1; font-weight: 600; }
+    #pen-field { position: absolute; left: 1150px; top: 0; width: 700px; height: 945px; }
+    #pen-field .pen { position: absolute; bottom: 74px; width: 20px; border-radius: 7px 7px 1px 1px; transform-origin: 50% 100%; border: 1px solid transparent; border-bottom: 0; }
+    #pen-field .pen.c { background: #5f7cff; border-color: #5f7cff; }
+    #pen-field .pen.m { background: #f2b33d; border-color: #f2b33d; }
+    #pen-field .pen.o { background: transparent; border: 1px solid rgba(238,243,241,.28); border-bottom: 0; }
+    #pen-legend { position: absolute; left: 1154px; top: 884px; display: flex; gap: 24px; font-size: 28px; color: #b1c6c0; }
+    #pen-legend span { display: inline-flex; align-items: center; gap: 9px; }
+    #pen-legend i { display: inline-block; width: 13px; height: 20px; border-radius: 4px 4px 1px 1px; }
+    #pen-legend i.c { background: #5f7cff; }
+    #pen-legend i.m { background: #f2b33d; }
+    #pen-legend i.o { border: 1px solid rgba(238,243,241,.34); }
+    #title-foot { position: absolute; left: 110px; right: 110px; bottom: 30px; display: flex; justify-content: space-between; align-items: center; gap: 30px; font-size: 28px; line-height: 1.2; color: #9ab1ab; letter-spacing: -0.005em; }
+    #title-foot .sim { color: #a8bdb8; text-align: right; }
+    #title-foot code { font-family: "IBM Plex Mono", monospace; font-size: 28px; letter-spacing: -0.03em; color: #d6e4e0; }
+  </style>
+  <div id="root" data-composition-id="title" data-width="1920" data-height="1080">
+    <div id="title-brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="13" width="5" height="15" rx="2.4" fill="#f2b33d"/><rect x="13.5" y="6" width="5" height="22" rx="2.4" fill="#7d97ff"/><rect x="23" y="17" width="5" height="11" rx="2.4" fill="#eef3f1"/><circle cx="6.5" cy="6.5" r="2.8" fill="#f2b33d"/></svg>
+      <span class="word">Herd</span>
+      <span class="sub">sandbox control plane for Virtax</span>
+    </div>
+
+    <h1 id="headline" aria-label="Warm sandboxes, ready before your agent asks.">
+      <span class="line-mask"><span class="line" id="line-1">Warm sandboxes,</span></span>
+      <span class="line-mask"><span class="line" id="line-2">ready before</span></span>
+      <span class="line-mask"><span class="line" id="line-3">your agent asks.</span></span>
+    </h1>
+
+    <p id="subcopy"><strong>Warm pools, private networks and forkable checkpoints</strong> on Virtax machines, disks, points and networks.</p>
+
+    <div id="pen-field" aria-hidden="true">
+      <i class="pen o" style="left:0px; height:228px"></i>
+      <i class="pen c" style="left:31px; height:292px"></i>
+      <i class="pen o" style="left:62px; height:196px"></i>
+      <i class="pen m" id="pen-4" style="left:93px; height:258px"></i>
+      <i class="pen c" id="pen-5" style="left:124px; height:340px"></i>
+      <i class="pen o" style="left:155px; height:212px"></i>
+      <i class="pen m" id="pen-7" style="left:186px; height:296px"></i>
+      <i class="pen c" style="left:217px; height:244px"></i>
+      <i class="pen o" style="left:248px; height:318px"></i>
+      <i class="pen c" id="pen-10" style="left:279px; height:356px"></i>
+      <i class="pen o" style="left:310px; height:206px"></i>
+      <i class="pen m" style="left:341px; height:272px"></i>
+      <i class="pen o" id="pen-13" style="left:372px; height:238px"></i>
+      <i class="pen c" style="left:403px; height:312px"></i>
+      <i class="pen o" style="left:434px; height:188px"></i>
+      <i class="pen m" id="pen-16" style="left:465px; height:250px"></i>
+      <i class="pen c" id="pen-17" style="left:496px; height:330px"></i>
+      <i class="pen o" style="left:527px; height:222px"></i>
+      <i class="pen m" style="left:558px; height:286px"></i>
+      <i class="pen o" style="left:589px; height:204px"></i>
+      <i class="pen c" style="left:620px; height:262px"></i>
+      <i class="pen o" style="left:651px; height:230px"></i>
+    </div>
+    <div id="pen-legend" aria-hidden="true">
+      <span><i class="c"></i>running</span>
+      <span><i class="m"></i>warm pool</span>
+      <span><i class="o"></i>open pen</span>
+    </div>
+
+    <div id="title-foot">
+      <span>virtax Holiday Hackathon / Apps on top</span>
+      <span class="sim">Simulation recording / official <code>virtax/testing</code> control plane</span>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    gsap.set(".pen", { scaleY: 0 });
+    gsap.set(["#line-2", "#line-3"], { yPercent: 112 });
+    gsap.set("#subcopy", { opacity: 0, y: 16 });
+    gsap.set("#pen-legend", { opacity: 0 });
+    gsap.set("#title-foot", { opacity: 0 });
+
+    tl.to(".pen", { scaleY: 1, duration: 0.72, stagger: { each: 0.038, from: "start" }, ease: "power3.out" }, 0.18)
+      .to("#line-2", { yPercent: 0, duration: 0.72, ease: "power4.out" }, 0.34)
+      .to("#line-3", { yPercent: 0, duration: 0.72, ease: "power4.out" }, 0.58)
+      .to("#subcopy", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 1.42)
+      .to("#pen-legend", { opacity: 1, duration: 0.4, ease: "power2.out" }, 1.62)
+      .to("#title-foot", { opacity: 1, duration: 0.45, ease: "power2.out" }, 1.8)
+      // A few warm pens stretch and settle while the title holds, to show the pool is alive.
+      .to("#pen-4", { scaleY: 0.84, duration: 0.55, yoyo: true, repeat: 2, ease: "sine.inOut" }, 2.7)
+      .to("#pen-5", { scaleY: 0.86, duration: 0.48, yoyo: true, repeat: 2, ease: "sine.inOut" }, 3.05)
+      .to("#pen-13", { scaleY: 0.84, duration: 0.5, yoyo: true, repeat: 2, ease: "sine.inOut" }, 3.35)
+      .to("#pen-17", { scaleY: 0.9, duration: 0.46, yoyo: true, repeat: 2, ease: "sine.inOut" }, 3.7)
+      .to("#pen-7", { scaleY: 0.85, duration: 0.52, yoyo: true, repeat: 1, ease: "sine.inOut" }, 4.15);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["title"] = tl;
+  </script>
+</template>

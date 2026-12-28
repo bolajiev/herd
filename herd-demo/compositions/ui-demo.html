@@ -1,0 +1,155 @@
+<template>
+  <style>
+    @font-face { font-family: "Bricolage Grotesque"; font-weight: 500 800; font-display: block; src: url("assets/fonts/bricolage-grotesque-500_800.woff2") format("woff2"); }
+    @font-face { font-family: "IBM Plex Sans"; font-weight: 400 600; font-display: block; src: url("assets/fonts/ibm-plex-sans.woff2") format("woff2"); }
+    @font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: block; src: url("assets/fonts/ibm-plex-mono-400.woff2") format("woff2"); }
+    * { box-sizing: border-box; }
+    #root {
+      position: absolute; inset: 0; overflow: hidden; background: #0d2824; color: #eef3f1;
+      font-family: "IBM Plex Sans", sans-serif;
+    }
+    .stage-video {
+      position: absolute !important; left: 0 !important; top: 0 !important; right: auto !important; bottom: auto !important;
+      width: 1680px !important; height: 945px !important; object-fit: fill; background: #0a1f1c; display: block;
+    }
+    .rail {
+      position: absolute; left: 1680px; top: 0; width: 240px; height: 945px; padding: 24px 20px 22px;
+      background: #0a231f; border-left: 1px solid rgba(238,243,241,.16);
+      display: flex; flex-direction: column;
+    }
+    .rail-brand { display: flex; align-items: center; gap: 9px; font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 34px; letter-spacing: -0.025em; line-height: 1; color: #f3f7f5; }
+    .rail-brand svg { width: 32px; height: 32px; flex: none; }
+    .rail-block { margin-top: 22px; padding-top: 14px; border-top: 1px solid rgba(238,243,241,.17); }
+    .rail-kicker { margin: 0 0 4px; font-size: 28px; font-weight: 600; line-height: 1.16; color: #f2b33d; letter-spacing: -0.005em; }
+    .rail-title { margin: 0; font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 31px; line-height: 1.1; letter-spacing: -0.022em; color: #f3f7f5; overflow-wrap: anywhere; }
+    .rail-note { margin-top: 18px; padding-top: 12px; border-top: 1px solid rgba(238,243,241,.17); font-size: 28px; line-height: 1.24; letter-spacing: -0.006em; color: #b3c8c2; }
+    .rail-note p { margin: 0 0 9px; }
+    .rail-note strong { color: #eef3f1; font-weight: 600; }
+    .rail-note code { font-family: "IBM Plex Mono", monospace; font-size: 28px; color: #e2ece9; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+    .rail-foot { margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(238,243,241,.17); }
+    .rail-foot p { margin: 0 0 4px; }
+    .rail-label { font-size: 28px; font-weight: 600; line-height: 1.16; color: #f2b33d; }
+    .rail-cmd { font-family: "IBM Plex Mono", monospace; font-size: 28px; line-height: 1.25; letter-spacing: -0.025em; color: #dbe8e4; overflow-wrap: anywhere; }
+    .band {
+      position: absolute; left: 0; top: 945px; width: 1920px; height: 135px; background: #0d2824;
+      border-top: 2px solid #f2b33d; overflow: hidden;
+    }
+    .cap { position: absolute; inset: 0; }
+    .cap-inner { position: absolute; left: 56px; right: 56px; top: 14px; }
+    .cap-title { margin: 0; font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 40px; line-height: 1.1; letter-spacing: -0.022em; color: #f3f7f5; }
+    .cap-sub { margin: 5px 0 0; font-size: 28px; line-height: 1.26; letter-spacing: -0.004em; color: #b9cec8; }
+  </style>
+  <div id="root" data-composition-id="ui-demo" data-width="1920" data-height="1080">
+    <video id="ui-vid-1" class="clip stage-video" src="assets/ui.mp4" data-start="0.0" data-duration="10.725" data-media-start="1.75" data-playback-rate="2.0" data-track-index="0" muted playsinline></video>
+    <video id="ui-vid-2" class="clip stage-video" src="assets/ui.mp4" data-start="10.725" data-duration="4.0" data-media-start="23.2" data-playback-rate="2.0" data-track-index="0" muted playsinline></video>
+    <video id="ui-vid-3" class="clip stage-video" src="assets/ui.mp4" data-start="14.725" data-duration="5.55" data-media-start="31.2" data-playback-rate="2.0" data-track-index="0" muted playsinline></video>
+    <video id="ui-vid-4" class="clip stage-video" src="assets/ui.mp4" data-start="20.275" data-duration="8.15" data-media-start="42.3" data-playback-rate="2.0" data-track-index="0" muted playsinline></video>
+    <video id="ui-vid-5" class="clip stage-video" src="assets/ui.mp4" data-start="28.425" data-duration="11.36" data-media-start="58.6" data-playback-rate="2.5" data-track-index="0" muted playsinline></video>
+    <video id="ui-vid-6" class="clip stage-video" src="assets/ui.mp4" data-start="39.785" data-duration="10.154" data-media-start="87.0" data-playback-rate="2.6" data-track-index="0" muted playsinline></video>
+    <aside class="rail">
+      <div class="rail-brand">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="13" width="5" height="15" rx="2.4" fill="#f2b33d"/><rect x="13.5" y="6" width="5" height="22" rx="2.4" fill="#7d97ff"/><rect x="23" y="17" width="5" height="11" rx="2.4" fill="#eef3f1"/><circle cx="6.5" cy="6.5" r="2.8" fill="#f2b33d"/></svg>
+        <span>Herd</span>
+      </div>
+      <div class="rail-block">
+        <p class="rail-kicker">Console</p>
+        <p class="rail-title">The same API, in the browser</p>
+      </div>
+      <div class="rail-note">
+        <p><strong>Simulation via virtax/testing.</strong> Commands run locally, not in VMs.</p><p>Static HTML, CSS and JS. No UI framework.</p>
+      </div>
+      <div class="rail-foot">
+        <p class="rail-label">Try it</p>
+        <p class="rail-cmd">npm run<br>demo:server</p>
+      </div>
+    </aside>
+    <section class="band" aria-label="Caption">
+      <div id="ui-capclip-1" class="cap clip" data-start="0.2" data-duration="4.7" data-track-index="1">
+        <div class="cap-inner" id="ui-cap-1">
+          <p class="cap-title">One live herd, no build step</p>
+          <p class="cap-sub">Warm machines, running sandboxes and quota, polled from the API.</p>
+        </div>
+      </div>
+      <div id="ui-capclip-2" class="cap clip" data-start="5.0" data-duration="5.55" data-track-index="1">
+        <div class="cap-inner" id="ui-cap-2">
+          <p class="cap-title">Sign in. See every pen.</p>
+          <p class="cap-sub">One poll fills the herd strip, sandbox list, templates and meter.</p>
+        </div>
+      </div>
+      <div id="ui-capclip-3" class="cap clip" data-start="10.9" data-duration="3.65" data-track-index="1">
+        <div class="cap-inner" id="ui-cap-3">
+          <p class="cap-title">Terminal, files and state in one place</p>
+          <p class="cap-sub">Python ran and returned 42 through the exec API.</p>
+        </div>
+      </div>
+      <div id="ui-capclip-4" class="cap clip" data-start="14.95" data-duration="5.15" data-track-index="1">
+        <div class="cap-inner" id="ui-cap-4">
+          <p class="cap-title">Hibernate, then run a command</p>
+          <p class="cap-sub">Herd wakes the sandbox on another worker before executing.</p>
+        </div>
+      </div>
+      <div id="ui-capclip-5" class="cap clip" data-start="20.5" data-duration="4.25" data-track-index="1">
+        <div class="cap-inner" id="ui-cap-5">
+          <p class="cap-title">Capture the whole run</p>
+          <p class="cap-sub">A pinned point with memory, disk and devices.</p>
+        </div>
+      </div>
+      <div id="ui-capclip-6" class="cap clip" data-start="24.85" data-duration="3.4" data-track-index="1">
+        <div class="cap-inner" id="ui-cap-6">
+          <p class="cap-title">Fork into a new sandbox</p>
+          <p class="cap-sub">Fresh machine, fresh network; the source keeps running.</p>
+        </div>
+      </div>
+      <div id="ui-capclip-7" class="cap clip" data-start="28.65" data-duration="6.25" data-track-index="1">
+        <div class="cap-inner" id="ui-cap-7">
+          <p class="cap-title">An allow list, enforced per sandbox</p>
+          <p class="cap-sub">Only 203.0.113.0/24 on tcp:443; everything else is denied.</p>
+        </div>
+      </div>
+      <div id="ui-capclip-8" class="cap clip" data-start="35.0" data-duration="4.6" data-track-index="1">
+        <div class="cap-inner" id="ui-cap-8">
+          <p class="cap-title">Warm claim, private network</p>
+          <p class="cap-sub">The claimed VM is relabelled and hotplugged into its own network.</p>
+        </div>
+      </div>
+      <div id="ui-capclip-9" class="cap clip" data-start="40.0" data-duration="5.2" data-track-index="1">
+        <div class="cap-inner" id="ui-cap-9">
+          <p class="cap-title">Build a template from the console</p>
+          <p class="cap-sub">Setup runs once on the bake VM; the point is pinned and warmed.</p>
+        </div>
+      </div>
+      <div id="ui-capclip-10" class="cap clip" data-start="45.3" data-duration="4.5" data-track-index="1">
+        <div class="cap-inner" id="ui-cap-10">
+          <p class="cap-title">Two machines ready for the next task</p>
+          <p class="cap-sub">Every claim refills the pool in the background.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ui-cap-1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 0.2);
+    tl.to("#ui-cap-1", { opacity: 0, y: -8, duration: 0.24, ease: "power2.in" }, 4.63);
+    tl.fromTo("#ui-cap-2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 5.0);
+    tl.to("#ui-cap-2", { opacity: 0, y: -8, duration: 0.24, ease: "power2.in" }, 10.28);
+    tl.fromTo("#ui-cap-3", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 10.9);
+    tl.to("#ui-cap-3", { opacity: 0, y: -8, duration: 0.24, ease: "power2.in" }, 14.28);
+    tl.fromTo("#ui-cap-4", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 14.95);
+    tl.to("#ui-cap-4", { opacity: 0, y: -8, duration: 0.24, ease: "power2.in" }, 19.83);
+    tl.fromTo("#ui-cap-5", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 20.5);
+    tl.to("#ui-cap-5", { opacity: 0, y: -8, duration: 0.24, ease: "power2.in" }, 24.48);
+    tl.fromTo("#ui-cap-6", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 24.85);
+    tl.to("#ui-cap-6", { opacity: 0, y: -8, duration: 0.24, ease: "power2.in" }, 27.98);
+    tl.fromTo("#ui-cap-7", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 28.65);
+    tl.to("#ui-cap-7", { opacity: 0, y: -8, duration: 0.24, ease: "power2.in" }, 34.63);
+    tl.fromTo("#ui-cap-8", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 35.0);
+    tl.to("#ui-cap-8", { opacity: 0, y: -8, duration: 0.24, ease: "power2.in" }, 39.33);
+    tl.fromTo("#ui-cap-9", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 40.0);
+    tl.to("#ui-cap-9", { opacity: 0, y: -8, duration: 0.24, ease: "power2.in" }, 44.93);
+    tl.fromTo("#ui-cap-10", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 45.3);
+    tl.to("#ui-cap-10", { opacity: 0, y: -8, duration: 0.24, ease: "power2.in" }, 49.53);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["ui-demo"] = tl;
+  </script>
+</template>
