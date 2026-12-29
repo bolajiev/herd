@@ -71,7 +71,7 @@ Music: 42 s local synth score reused from the media-use cache (`resolve --type b
 
 ## Project site
 
-`docs/index.html` + `docs/site.css` + `docs/site.js` are a static project site served from the `docs/` folder on GitHub Pages: <https://bolajiev.github.io/herd/>. It embeds the scored demo MP4 and links the source, README, architecture and verification docs. Checked in Chromium at 1440×1000 and 390×844: zero console errors, zero horizontal overflow on mobile.
+`docs/index.html` + `docs/site.css` + `docs/site.js` are a static project site served from the `docs/` folder on GitHub Pages: <https://bolajiev.github.io/herd/>. It embeds the scored demo MP4 and links the source, README, architecture and verification docs. Checked in Chromium at 1440×1000 and 390×844: zero console errors, zero horizontal overflow on mobile. Live check on GitHub Pages: HTTP 200, video metadata loads (102.766667 s, 1920×1080), clicking the Console chapter seeks to 28.9 s and plays.
 
 ## Not executed here
 
