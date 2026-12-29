@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Herd — warm, isolated AI sandboxes on Virtax</title>
+  <meta name="description" content="Herd is a self-hosted sandbox control plane for Virtax: warm microVM pools, one private network per sandbox, forkable checkpoints, quotas, metering and crash reconciliation.">
+  <meta property="og:title" content="Herd — warm, isolated AI sandboxes on Virtax">
+  <meta property="og:description" content="Warm pools, private networks and forkable checkpoints on Virtax. A hackathon app built on the official virtax SDK.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="Herd home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="13" width="5" height="15" rx="2.4" fill="#f2b33d"/><rect x="13.5" y="6" width="5" height="22" rx="2.4" fill="#7d97ff"/><rect x="23" y="17" width="5" height="11" rx="2.4" fill="#eef3f1"/><circle cx="6.5" cy="6.5" r="2.8" fill="#f2b33d"/></svg>
+        <span>Herd</span>
+      </a>
+      <nav class="site-nav" aria-label="Page sections">
+        <a href="#what">What it does</a>
+        <a href="#demo">Demo</a>
+        <a href="#inside">Engineering</a>
+        <a href="#start">Run it</a>
+      </nav>
+      <a class="header-cta" href="https://github.com/bolajiev/herd" rel="noopener">
+        <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="hero-eyebrow"><span class="tag">virtax Holiday Hackathon</span> Apps on top / AI sandboxes</p>
+          <h1>Warm sandboxes, ready before your agent asks.</h1>
+          <p class="hero-lede"><strong>Herd</strong> keeps a pool of booted microVMs on Virtax, hands each task a private one in a single API call, captures runnable checkpoints with memory, and turns them into fresh forks — with quotas, metering and crash recovery built in.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#demo">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 4.2v11.6L16 10z" fill="currentColor"/></svg>
+              Watch the 1:43 demo
+            </a>
+            <a class="btn ghost-light" href="https://github.com/bolajiev/herd" rel="noopener">Read the source</a>
+          </div>
+          <p class="hero-note"><strong>Recorded in simulation mode:</strong> the demo runs the official <code>virtax/testing</code> control plane over the real gRPC protocol plus a local scratch runner, because the build host has no KVM. Production mode connects to a real cluster with <code>VIRTAX_API</code>.</p>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <i class="o" style="height:38%"></i>
+          <i class="c" style="height:56%"></i>
+          <i class="m" style="height:47%"></i>
+          <i class="c" style="height:72%"></i>
+          <i class="o" style="height:42%"></i>
+          <i class="m" style="height:88%"></i>
+          <i class="c" style="height:63%"></i>
+          <i class="o" style="height:51%"></i>
+          <i class="m" style="height:68%"></i>
+          <i class="c" style="height:96%"></i>
+          <i class="o" style="height:45%"></i>
+          <i class="m" style="height:74%"></i>
+          <i class="c" style="height:60%"></i>
+          <i class="o" style="height:36%"></i>
+          <i class="c" style="height:82%"></i>
+          <i class="m" style="height:55%"></i>
+          <i class="o" style="height:49%"></i>
+          <div class="hero-art-caption"><span><i class="sw c"></i>running</span><span><i class="sw m"></i>warm pool</span><span><i class="sw o"></i>open pen</span></div>
+        </div>
+      </div>
+      <div class="hero-strip">
+        <div class="wrap">
+          <div class="hero-fact"><strong>4 primitives</strong><span>machines, disks, points, networks — one API</span></div>
+          <div class="hero-fact"><strong>16 / 16 tests</strong><span>over HTTP and the gRPC wire protocol</span></div>
+          <div class="hero-fact"><strong>1 dependency</strong><span>the official <code>virtax</code> 0.1.24 SDK</span></div>
+          <div class="hero-fact"><strong>1:43 demo</strong><span>captioned and scored, under the 3 minute limit</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="what">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">What it does</p>
+            <h2>A control plane, not a shell script.</h2>
+          </div>
+          <p>Virtax gives you fast microVMs, copy-on-write points and private networks. <strong>Herd is the product layer around them</strong> — the part that knows who gets a machine, when it sleeps, what it costs and what to do after a crash.</p>
+        </div>
+
+        <div class="capabilities">
+          <article class="cap-row">
+            <div>
+              <h3>Templates &amp; warm pools</h3>
+              <p class="cap-kicker">Bake once, claim in milliseconds</p>
+            </div>
+            <div>
+              <p class="cap-body">Boot an OCI image, run setup, capture a <strong>point with memory</strong>, pin it to every worker and keep pre-booted machines waiting. Claims are one atomic SQLite statement; if the pool is empty or a warm VM is damaged, Herd falls back to a clone from the pinned point.</p>
+              <div class="cap-tags"><span>image.oci</span><span>machine.capture</span><span>point.pin</span><span>image.point</span></div>
+            </div>
+          </article>
+
+          <article class="cap-row">
+            <div>
+              <h3>One network per sandbox</h3>
+              <p class="cap-kicker">No shared tenant network</p>
+            </div>
+            <div>
+              <p class="cap-body">Warm VMs have <strong>no network device</strong> while idle. At claim time Herd creates a network just for that sandbox and hotplugs it in with ordered egress rules. The default is no outbound traffic; an allow list becomes real Virtax egress policy, not an application check.</p>
+              <div class="cap-tags"><span>network.create</span><span>machine.addDevice</span><span>egress rules</span></div>
+            </div>
+          </article>
+
+          <article class="cap-row">
+            <div>
+              <h3>Forkable checkpoints</h3>
+              <p class="cap-kicker">Memory, disk and devices at one instant</p>
+            </div>
+            <div>
+              <p class="cap-body">Capture a running or paused sandbox as a point, optionally pin it, then fork it. A fork gets a fresh machine, a fresh copy-on-write boot disk and its own network, inheriting the source shape, egress policy and metadata. The source keeps running.</p>
+              <div class="cap-tags"><span>machine.capture</span><span>disk.copy</span><span>fork</span></div>
+            </div>
+          </article>
+
+          <article class="cap-row">
+            <div>
+              <h3>Quotas, sleep &amp; recovery</h3>
+              <p class="cap-kicker">The unglamorous part that makes it operable</p>
+            </div>
+            <div>
+              <p class="cap-body">Per-tenant API keys, atomic limits on sandboxes, vCPUs and memory, idempotent creates, idle hibernation, TTL deletion of machine + disks + network, per-state metering, Prometheus metrics and label-driven reconciliation of orphans after a crash.</p>
+              <div class="cap-tags"><span>SQLite WAL</span><span>idempotency</span><span>reconcile()</span><span>/metrics</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section demo-section" id="demo">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">The demo</p>
+            <h2>Watch it run. 1 minute 43.</h2>
+          </div>
+          <p>Real terminal and browser captures with captions, a synth score and action-aligned sound effects. <strong>No mocked UI, no invented output.</strong></p>
+        </div>
+
+        <div class="demo-grid">
+          <div>
+            <div class="player">
+              <video id="demo-video" controls preload="metadata" playsinline poster="./console.png" aria-label="Herd demo video, 1 minute 43 seconds">
+                <source src="./herd-demo.mp4" type="video/mp4">
+                Your browser cannot play this video. <a href="./herd-demo.mp4">Download the MP4</a>.
+              </video>
+              <div class="demo-meta">
+                <strong>Herd demo</strong>
+                <span>1:43</span>
+                <span>1080p / 30 fps</span>
+                <span>stereo sound</span>
+                <span><a href="./herd-demo.mp4">Download MP4</a></span>
+              </div>
+            </div>
+            <p class="demo-note"><strong>Disclosure:</strong> the recording runs in simulation mode — the official <code>virtax/testing</code> control plane over the real gRPC services plus a local allowlisted scratch runner for commands. It is not KVM hardware and the timings are not Virtax benchmarks. The same engine, HTTP server, SQLite store and <code>virtax</code> client run against a real cluster with <code>VIRTAX_API</code>.</p>
+          </div>
+
+          <aside aria-label="Demo chapters">
+            <div class="chapters">
+              <button type="button" class="chapter" data-time="0"><span class="chapter-time">0:00</span><span><span class="chapter-title">The title</span><span class="chapter-desc">What Herd is, in one frame.</span></span></button>
+              <button type="button" class="chapter" data-time="7.2"><span class="chapter-time">0:07</span><span><span class="chapter-title">Bake, claim, fork</span><span class="chapter-desc">Template, three concurrent agents, exec, wake, checkpoint, fork.</span></span></button>
+              <button type="button" class="chapter" data-time="28.9"><span class="chapter-time">0:29</span><span><span class="chapter-title">The console</span><span class="chapter-desc">Inspector, allow list, hibernate and wake, build a template.</span></span></button>
+              <button type="button" class="chapter" data-time="78.84"><span class="chapter-time">1:19</span><span><span class="chapter-title">Quotas, TTL, recovery</span><span class="chapter-desc">429s, tenant walls, cleanup, orphan reconcile, metering.</span></span></button>
+              <button type="button" class="chapter" data-time="95.24"><span class="chapter-time">1:35</span><span><span class="chapter-title">Proof &amp; run commands</span><span class="chapter-desc">16 tests, SDK version, how to start it.</span></span></button>
+            </div>
+            <p class="demo-aside-note"><strong>No sound in your player?</strong> The delivered MP4 has AAC stereo audio: −20.9 LUFS integrated, −1.2 dBFS true peak, zero clipped samples. Unmute the player or download the file.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="inside">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Engineering</p>
+            <h2>What happens under the hood.</h2>
+          </div>
+          <p>One TypeScript service, one runtime dependency: the official <code>virtax</code> SDK. <strong>No framework, no build step for the console.</strong></p>
+        </div>
+
+        <div class="inside-grid">
+          <div class="callout" aria-label="Request flow">
+            <div class="callout-head"><strong>Request path</strong><span>herd / 0.1.0</span></div>
+            <div class="callout-body">
+              <div class="flow">
+                <div class="flow-row"><span class="flow-label">Clients</span><span class="flow-value">browser console · CLI · HTTP API · curl</span></div>
+                <div class="flow-row"><span class="flow-label">HTTP</span><span class="flow-value">auth · quotas · idempotency · validation · <code>/metrics</code></span></div>
+                <div class="flow-row"><span class="flow-label">Engine</span><span class="flow-value">keyed mutex per object · warm pools · lifecycle tick · reconcile</span></div>
+                <div class="flow-row"><span class="flow-label">State</span><span class="flow-value">SQLite WAL: desired state, usage, audit, idempotency keys</span></div>
+                <div class="flow-row"><span class="flow-label">Virtax</span><span class="flow-value">official <code>virtax@0.1.24</code> SDK over gRPC</span></div>
+                <div class="flow-row"><span class="flow-label">Cluster</span><span class="flow-value">machines · disks · points · networks · shared pool</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="inside-copy">
+            <p><strong>Every claim is a race the database settles.</strong> A warm machine is taken with one <code>UPDATE … RETURNING</code>, so two concurrent creates can never win the same VM. Sandbox state changes take a per-sandbox mutex; template deletion shares a lock with pool filling.</p>
+            <p><strong>Failure is a state, not a surprise.</strong> Herd never relies on clean shutdowns: rows record what was asked, labels record what was created, and startup reconciliation makes Virtax and SQLite agree again.</p>
+            <ul class="inside-list">
+              <li><strong>Atomic quota + insert</strong> in one immediate transaction; idempotency keys deduplicate concurrent retries and replay the stored response.</li>
+              <li><strong>Metering by state:</strong> vCPU only while running, memory while paused, disk until deletion; the partial interval is billed before teardown.</li>
+              <li><strong>Labels over bookkeeping:</strong> orphan machines and networks unknown to SQLite are removed; unmanaged machines are never touched.</li>
+              <li><strong>Mid-spawn recovery:</strong> a warm row left <code>warming</code> with a healthy machine is promoted on startup; stopped or vanished sandboxes become <code>failed</code> with resources cleaned.</li>
+              <li><strong>Real wire, tested:</strong> all 16 integration tests speak HTTP and gRPC through the official SDK; only simulation mode adds <code>virtax/testing</code> and the scratch runner.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="proof" aria-label="Verification numbers">
+      <div class="wrap">
+        <div class="proof-grid">
+          <div class="proof-item"><strong>16 / 16</strong><span>integration tests over real HTTP and gRPC wire protocol</span></div>
+          <div class="proof-item"><strong>7 / 7</strong><span>browser walkthrough checks, zero console errors</span></div>
+          <div class="proof-item"><strong>0</strong><span>clipped audio samples; −1.2 dBFS true peak</span></div>
+          <div class="proof-item"><strong>0</strong><span>lint errors in the HyperFrames video project</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section start" id="start">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Run it</p>
+            <h2>Try it locally, then point it at a cluster.</h2>
+          </div>
+          <p>Node.js 22.18+ is the only requirement for the local demo. Real mode talks to a Virtax cluster through <code>VIRTAX_API</code>.</p>
+        </div>
+
+        <div class="start-grid">
+          <article class="start-card">
+            <div class="start-card-head">
+              <h3>Local demo &amp; console</h3>
+              <p>No KVM needed. Uses <code>virtax/testing</code> and a scratch runner.</p>
+            </div>
+            <div class="terminal" aria-label="Commands to run locally">
+<span class="cmd">$</span> <span class="out">npm install</span>
+<span class="cmd">$</span> <span class="out">npm run demo</span>          <span class="comment"># guided 10-step engineering story</span>
+<span class="cmd">$</span> <span class="out">npm run demo:server</span>   <span class="comment"># console at localhost:7788</span>
+<span class="cmd">$</span> <span class="out">npm test</span>              <span class="comment"># 16 integration tests</span>
+            </div>
+            <div class="copy-row">
+              <code>git clone https://github.com/bolajiev/herd.git</code>
+              <button type="button" class="copy-btn" data-copy="git clone https://github.com/bolajiev/herd.git">Copy</button>
+            </div>
+          </article>
+
+          <article class="start-card dark">
+            <div class="start-card-head">
+              <h3>Against a real Virtax cluster</h3>
+              <p>Same engine, no simulation imports.</p>
+            </div>
+            <ul class="real-list">
+              <li><strong>Set</strong> <code>VIRTAX_API</code> and <code>VIRTAX_API_KEY</code>, then <code>npm start</code>.</li>
+              <li><strong>Smoke test</strong> the full lifecycle on a real cluster: <code>npm run smoke:cluster</code> bakes, execs, checkpoints, forks, hibernates, wakes and cleans up.</li>
+              <li><strong>Deploy</strong> with the included systemd unit, env example and Dockerfile in <code>deploy/</code>.</li>
+              <li><strong>Read</strong> <code>docs/ARCHITECTURE.md</code> for the state machine, locking model and reconciliation order.</li>
+            </ul>
+            <div class="copy-row">
+              <code>VIRTAX_API=https://api.example.com VIRTAX_API_KEY=… npm start</code>
+              <button type="button" class="copy-btn" data-copy="VIRTAX_API=https://api.example.com VIRTAX_API_KEY=YOUR_KEY npm start">Copy</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="footer-brand" href="#top">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="13" width="5" height="15" rx="2.4" fill="#f2b33d"/><rect x="13.5" y="6" width="5" height="22" rx="2.4" fill="#7d97ff"/><rect x="23" y="17" width="5" height="11" rx="2.4" fill="#eef3f1"/><circle cx="6.5" cy="6.5" r="2.8" fill="#f2b33d"/></svg>
+        <span>Herd</span>
+      </a>
+      <nav class="footer-links" aria-label="Project links">
+        <a href="https://github.com/bolajiev/herd" rel="noopener">GitHub</a>
+        <a href="https://github.com/bolajiev/herd/blob/master/README.md" rel="noopener">README</a>
+        <a href="https://github.com/bolajiev/herd/blob/master/docs/ARCHITECTURE.md" rel="noopener">Architecture</a>
+        <a href="https://github.com/bolajiev/herd/blob/master/docs/VERIFICATION.md" rel="noopener">Verification</a>
+        <a href="https://github.com/bolajiev/herd/blob/master/LICENSE" rel="noopener">Apache-2.0</a>
+      </nav>
+      <p class="footer-note">Herd is an independent hackathon project built on Virtax. Demo footage was recorded in simulation mode using the official <code>virtax/testing</code> control plane and a local scratch runner, not KVM hardware. Virtax is a trademark of its owners.</p>
+    </div>
+  </footer>
+
+  <script src="./site.js" defer></script>
+</body>
+</html>

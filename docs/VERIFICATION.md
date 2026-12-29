@@ -69,6 +69,10 @@ onsets (top): 26.985, 10.435, 53.085, 65.215, 48.435, 0.795, 56.38, 20.48 ...
 
 Music: 42 s local synth score reused from the media-use cache (`resolve --type bgm --reuse efc056c46bf8797d`), mounted as three crossfaded copies at 0.58 gain. Effects: 24 placements from the bundled media-use SFX library (quiet click, notification pop, soft melodic chime, short whoosh), timed to real actions and the four scene cuts. No voiceover. See `herd-demo/REVIEW.md` for the visual and audio review and `herd-demo/SPEC.md` for the design brief. Contact sheets of the finished MP4 were inspected before and after the audio render.
 
+## Project site
+
+`docs/index.html` + `docs/site.css` + `docs/site.js` are a static project site served from the `docs/` folder on GitHub Pages: <https://bolajiev.github.io/herd/>. It embeds the scored demo MP4 and links the source, README, architecture and verification docs. Checked in Chromium at 1440×1000 and 390×844: zero console errors, zero horizontal overflow on mobile.
+
 ## Not executed here
 
 - `npm run smoke:cluster` against a real Virtax cluster: requires `VIRTAX_API` + `VIRTAX_API_KEY` and KVM-backed hosts; unavailable in this environment.

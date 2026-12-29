@@ -6,6 +6,8 @@ Herd is built for the [virtax Holiday Hackathon](https://virtax.dev/hackathon/) 
 
 ![Herd console](docs/console.png)
 
+**Project site:** <https://bolajiev.github.io/herd/> · **Source:** <https://github.com/bolajiev/herd>
+
 **Demo video:** [`docs/herd-demo.mp4`](docs/herd-demo.mp4) — a 1 min 43 s captioned screen recording of the CLI, API, console and tests, with a synth music bed and UI/terminal sound effects. It was recorded in simulation mode on a host without KVM; the video discloses this on screen. See [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) and [docs/SUBMISSION.md](docs/SUBMISSION.md).
 
 ## Why Herd

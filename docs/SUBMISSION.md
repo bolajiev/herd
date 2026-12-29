@@ -5,13 +5,16 @@
 **Category:** Apps on top → AI sandboxes
 **Project:** **Herd** — warm, isolated AI sandboxes on Virtax
 **License:** Apache-2.0
+**Public source:** <https://github.com/bolajiev/herd>
+**Project site:** <https://bolajiev.github.io/herd/>
 **Demo video:** [`docs/herd-demo.mp4`](herd-demo.mp4) (1 min 43 s, under the 3-minute limit)
 
 ## What is submitted
 
 | Item | Where | Status |
 |---|---|---|
-| Source code | this repository (`/root/vix`) | Complete, Apache-2.0 |
+| Source code | public repo: <https://github.com/bolajiev/herd> (local workspace `/root/vix`) | Complete, Apache-2.0, pushed |
+| Project site | <https://bolajiev.github.io/herd/> (GitHub Pages from `docs/`) | Live |
 | README with architecture, API, configuration and run instructions | `README.md` | Complete |
 | Deep architecture notes | `docs/ARCHITECTURE.md` | Complete |
 | Screen-recorded demo up to 3 minutes | `docs/herd-demo.mp4` (editable project in `herd-demo/`) | Rendered, 1:42.77, H.264 1080p30 + AAC stereo, 15.1 MB, scored |
@@ -60,8 +63,8 @@ These need the human's accounts / personal details and were **not** performed by
 1. **Join the boxd Discord** (https://discord.gg/ka46ermEUB) and the `#virtax-hackathon` channel — every team member must join.
 2. **Star the Virtax repository** (https://github.com/boxd-sh/virtax) from each team member's GitHub account. Done from the build environment's signed-in account `bolajiev` on 28 Dec 2026 (verified `204`); each other team member must star it from their own account.
 3. **Register the team** at https://virtax.dev/hackathon/#register with team name, members (1–4), contact email, and contact's country. This cannot be done without the human's contact and country.
-4. **Publish the source** to a public repository (this workspace has a clean local git commit but no remote configured) and include its URL in the submission if asked.
-5. **Upload / share the demo video** as instructed by the organizers. Use `docs/herd-demo.mp4` (1:43, 15.1 MB, with music and sound effects). If the form asks for a video link instead of a file, upload it to YouTube/Vimeo/Drive as unlisted and share that link.
+4. **Source is published** at <https://github.com/bolajiev/herd> with the project site at <https://bolajiev.github.io/herd/> (done).
+5. **Upload / share the demo video** as instructed by the organizers. Use `docs/herd-demo.mp4` (1:43, 15.1 MB, with music and sound effects) or link <https://bolajiev.github.io/herd/#demo>. If the form asks for a video link instead of a file, upload it to YouTube/Vimeo/Drive as unlisted and share that link.
 6. If a real cluster is available, optionally run `VIRTAX_API=... VIRTAX_API_KEY=... npm run smoke:cluster` and record its output as extra evidence of on-cluster behavior.
 
 ## Suggested short submission description
