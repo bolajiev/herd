@@ -53,11 +53,21 @@ Done.
 $ cd herd-demo && npx hyperframes check --json
 ok: true, errorCount: 0
 warnings kept on purpose:
-  film_silent (1) — no music source / no voiceover requested
   nested_media_start_basis_ambiguous (5) — trimmed UI video clips with local nonzero data-start, verified at every boundary
 ```
 
-Render: `herd-demo/herd-demo.mp4` and `docs/herd-demo.mp4` (byte-identical copies). ffprobe: H.264 video only, 1920×1080, 30 fps, **102.766667 s**, 12,517,521 bytes, ~974 kb/s, no audio stream (`hyperframes audio` reports `no audio stream`). Render log: 11.9 MB, rendered in 20m 41s on software GPU. See `herd-demo/REVIEW.md` for the visual review and `herd-demo/SPEC.md` for the design brief; a 20-frame contact sheet of the finished MP4 was inspected for scene order, caption sync and blank-frame avoidance.
+Render: `herd-demo/herd-demo.mp4` and `docs/herd-demo.mp4` (byte-identical copies, md5 `bd5be284566c560f3c2a289ca7240ea4`). ffprobe: H.264 video 1920×1080 @ 30 fps + AAC stereo 48 kHz, **102.766667 s**, 15,130,641 bytes, ~1.18 Mb/s. Render log: 14.4 MiB, audio 2m 30s, rendered on software GPU.
+
+Audio measured on the final MP4:
+
+```text
+$ npx hyperframes audio herd-demo.mp4 --json
+lufsIntegrated: -20.9   lufsShortTermMax: -16.7
+samplePeakDb: -1.3      truePeakDb: -1.2      clipping.count: 0
+onsets (top): 26.985, 10.435, 53.085, 65.215, 48.435, 0.795, 56.38, 20.48 ...
+```
+
+Music: 42 s local synth score reused from the media-use cache (`resolve --type bgm --reuse efc056c46bf8797d`), mounted as three crossfaded copies at 0.58 gain. Effects: 24 placements from the bundled media-use SFX library (quiet click, notification pop, soft melodic chime, short whoosh), timed to real actions and the four scene cuts. No voiceover. See `herd-demo/REVIEW.md` for the visual and audio review and `herd-demo/SPEC.md` for the design brief. Contact sheets of the finished MP4 were inspected before and after the audio render.
 
 ## Not executed here
 

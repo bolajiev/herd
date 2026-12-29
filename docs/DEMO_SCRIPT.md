@@ -1,6 +1,6 @@
 # Demo video script
 
-The deliverable is a screen-recorded demo, **1 min 43 s** (limit: 3 minutes), at [`docs/herd-demo.mp4`](herd-demo.mp4). The editable HyperFrames project lives in [`../herd-demo/`](../herd-demo/) and its `herd-demo.mp4` render is the same file.
+The deliverable is a screen-recorded demo, **1 min 43 s** (limit: 3 minutes), at [`docs/herd-demo.mp4`](herd-demo.mp4), with a synth music bed and sound effects. The editable HyperFrames project lives in [`../herd-demo/`](../herd-demo/) and its `herd-demo.mp4` render is the same file.
 
 > **Recording disclosure:** the environment this was built in has no `/dev/kvm`, so the footage was captured in Herd's simulation mode: the official `virtax/testing` control plane over the real gRPC protocol, plus a local allowlisted scratch runner for commands. The video says so on screen throughout. Real-cluster code paths and a `npm run smoke:cluster` script are included and tested at the API level; see the README for how real and simulated modes differ.
 
@@ -56,7 +56,7 @@ node scripts/capture-ui.mjs   # walks login -> inspect -> Python + hibernate/wak
 ffmpeg -y -i recordings/ui-raw.webm -an -r 30 -c:v libx264 -preset fast -crf 18 -pix_fmt yuv420p \
   -movflags +faststart herd-demo/assets/ui.mp4
 
-# 5. Render the edit
+# 5. Render the edit (audio assets are already in herd-demo/assets/audio; resolve copies live in herd-demo/.media)
 cd herd-demo
 npx --yes hyperframes check
 npx --yes hyperframes render --quality looks -o herd-demo.mp4
@@ -84,5 +84,5 @@ Measured with `DEMO_TIMING_FILE`; ffmpeg capture start is ~0.6 s before the zutt
 ## Why the edit is structured this way
 
 - **Real footage, not mockups.** Both the terminal and the browser are recorded from the actual project. Only title, evidence frame, captions and end card are drawn in HyperFrames.
-- **No voiceover.** The hackathon asks for a screen recording; typed captions and the product's own output carry the story. No music was added because no music source is available in this environment; the render is silent.
+- **Sound.** A 42 s local synth score ("clean tech underscore", reused from the media-use cache) runs as three crossfaded copies across the edit, under a sparse layer of UI clicks, confirmation pops, soft chimes and short transition whooshes aligned to real actions and scene cuts. There is no voiceover; captions and the product's own output carry the words. Music sits at 0.58 gain; clicks, pops, chimes and whooshes are short transients above the bed. The final MP4 measures **−20.9 LUFS**, **−1.2 dBFS true peak**, **0 clipped samples**, with detected onsets matching the four scene cuts and the main UI confirms.
 - **The disclosure is always visible** in the evidence rail so nobody mistakes the local simulation for KVM hardware.

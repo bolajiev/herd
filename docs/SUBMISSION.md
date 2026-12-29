@@ -14,7 +14,7 @@
 | Source code | this repository (`/root/vix`) | Complete, Apache-2.0 |
 | README with architecture, API, configuration and run instructions | `README.md` | Complete |
 | Deep architecture notes | `docs/ARCHITECTURE.md` | Complete |
-| Screen-recorded demo up to 3 minutes | `docs/herd-demo.mp4` (editable project in `herd-demo/`) | Rendered, 1:42.77, H.264 1080p30, 12.5 MB, silent |
+| Screen-recorded demo up to 3 minutes | `docs/herd-demo.mp4` (editable project in `herd-demo/`) | Rendered, 1:42.77, H.264 1080p30 + AAC stereo, 15.1 MB, scored |
 | Real-cluster smoke test | `scripts/cluster-smoke.ts` (`npm run smoke:cluster`) | Included; needs a Virtax cluster to run |
 | Automated tests | `test/` (16 tests), `scripts/browser-test.mjs` | Pass locally: 16/16 + browser walkthrough |
 | Guided simulation demo | `npm run demo`, `npm run demo:server` | Pass locally |
@@ -44,13 +44,14 @@ $ npm test                 # tests 16, pass 16, fail 0 (34.1 s)
 $ npm run test:browser     # Browser test passed (7/7 checks; zero console errors, mobile overflow <= 1 px)
 $ npm run demo             # exit 0, 10 steps, metrics + lifecycle timing printed (134 lines)
 $ npx hyperframes check    # herd-demo project: 0 errors, 5 explained warnings; MP4 rendered 102.77 s
+$ npx hyperframes audio herd-demo.mp4 --json   # -20.9 LUFS, -1.2 dBFS true peak, 0 clipped samples
 ```
 
 ## Constraints of the build environment (stated plainly)
 
 - **No `/dev/kvm`** on the build host, so no real Virtax cluster could be installed or benchmarked here. The video and live demo run in **simulation mode** (`virtax/testing` official in-memory control plane, same gRPC services/messages as a cluster, plus a local allowlisted scratch command runner). The simulation is clearly labelled in the UI, terminal, README, video rail and captions.
 - Real-mode code is the same engine, HTTP server, SQLite store and `virtax` client; simulation affects only where the client dials and how `exec` behaves. Real-cluster timings and KVM behavior were not measured in this environment; do not treat simulation timings as Virtax benchmarks.
-- No music or voiceover was added to the video (no music source in this environment; voiceover was not requested). The video is captioned and silent by choice.
+- The video carries a local synth score plus UI/terminal sound effects (captioned, no voiceover). Final MP4 audio measures −20.9 LUFS integrated, −1.2 dBFS true peak, zero clipped samples (see `herd-demo/REVIEW.md` and `docs/VERIFICATION.md`).
 
 ## Required actions that only the team can do
 
@@ -60,7 +61,7 @@ These need the human's accounts / personal details and were **not** performed by
 2. **Star the Virtax repository** (https://github.com/boxd-sh/virtax) from each team member's GitHub account. Done from the build environment's signed-in account `bolajiev` on 28 Dec 2026 (verified `204`); each other team member must star it from their own account.
 3. **Register the team** at https://virtax.dev/hackathon/#register with team name, members (1–4), contact email, and contact's country. This cannot be done without the human's contact and country.
 4. **Publish the source** to a public repository (this workspace has a clean local git commit but no remote configured) and include its URL in the submission if asked.
-5. **Upload / share the demo video** as instructed by the organizers. Use `docs/herd-demo.mp4` (1:43, 12.5 MB, silent). If the form asks for a video link instead of a file, upload it to YouTube/Vimeo/Drive as unlisted and share that link.
+5. **Upload / share the demo video** as instructed by the organizers. Use `docs/herd-demo.mp4` (1:43, 15.1 MB, with music and sound effects). If the form asks for a video link instead of a file, upload it to YouTube/Vimeo/Drive as unlisted and share that link.
 6. If a real cluster is available, optionally run `VIRTAX_API=... VIRTAX_API_KEY=... npm run smoke:cluster` and record its output as extra evidence of on-cluster behavior.
 
 ## Suggested short submission description

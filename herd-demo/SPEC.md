@@ -2,7 +2,7 @@
 
 GOAL: A judge understands in under two minutes that Herd is a real, engineered sandbox control plane on Virtax, and sees the actual CLI, API and browser console doing the work.
 
-OUTPUT: HyperFrames, 1920×1080, 30 fps, 102.74 s, silent (captions carry narration).
+OUTPUT: HyperFrames, 1920×1080, 30 fps, 102.74 s; H.264 + AAC stereo; captioned, with a synth music bed and sparse UI/terminal sound effects (no voiceover).
 
 TIME: 0–7.2 title; 7.2–28.9 terminal (warm pools/claims/forks); 28.9–78.84 browser (inspector/egress/template); 78.84–95.24 terminal (quotas/lifecycle/reconcile/meter); 95.24–102.74 end card.
 
@@ -20,6 +20,8 @@ MOTION:
 
 CAPTIONS: 5 CLI warm/fork beats, 10 browser beats, 4 engine beats; each held at least ~3.4 s except the last engine beat (2.48 s, six-word line, above the 2.3 s read floor).
 
-BANNED: black/dark void with floating elements; glow/particles; purple gradients; cream-serif-paper; numbered eyebrow chips; three-card grids; title over a dimmed screenshot; logo docked small in a corner of the title; captions covering the UI; simulated timings presented as real Virtax benchmarks.
+SOUND: 42 s local synth score looped three times with 0.35–0.8 s crossfades at 0.58 gain; short click/pop/chime effects aligned one frame after the action; four short whooshes landing on scene cuts. No voiceover. Mix peak ≤ −1 dBTP, no clipping; measured from the rendered file.
 
-QA: check passes with 0 errors; warnings kept on purpose: `film_silent`, `nested_media_start_basis_ambiguous` ×5. Snapshots inspected at title, every terminal section, each browser segment boundary, and end card. End card text must be ≥28 px and not collide.
+BANNED: black/dark void with floating elements; glow/particles; purple gradients; cream-serif-paper; numbered eyebrow chips; three-card grids; title over a dimmed screenshot; logo docked small in a corner of the title; captions covering the UI; simulated timings presented as real Virtax benchmarks; wall-to-wall effects or effects with no on-screen cause.
+
+QA: check passes with 0 errors; warnings kept on purpose: `nested_media_start_basis_ambiguous` ×5. Audio checked for stream presence, loudness, true peak and zero clipping. Snapshots inspected at title, every terminal section, each browser segment boundary, and end card. End card text must be ≥28 px and not collide.

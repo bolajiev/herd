@@ -25,6 +25,38 @@
       <div id="ui-demo" data-composition-id="ui-demo" data-composition-src="compositions/ui-demo.html" data-start="28.9" data-duration="49.939" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
       <div id="terminal-b" data-composition-id="terminal-b" data-composition-src="compositions/terminal-b.html" data-start="78.839" data-duration="16.4" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
       <div id="end" data-composition-id="end" data-composition-src="compositions/end.html" data-start="95.239" data-duration="7.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+
+      <!-- Music: local synth underscore, reused from media-use cache (42 s), looped with short crossfades. -->
+      <audio id="bgm-1" data-timeline-role="music" src="assets/audio/bgm.wav" data-start="0" data-duration="42" data-track-index="10" data-volume="0.58" data-fade-in="0.6" data-fade-out="0.8"></audio>
+      <audio id="bgm-2" data-timeline-role="music" src="assets/audio/bgm.wav" data-start="41.85" data-duration="42" data-track-index="13" data-volume="0.58" data-fade-in="0.35" data-fade-out="0.8"></audio>
+      <audio id="bgm-3" data-timeline-role="music" src="assets/audio/bgm.wav" data-start="83.7" data-duration="19.067" data-track-index="14" data-volume="0.58" data-fade-in="0.35" data-fade-out="2.4"></audio>
+
+      <!-- Sound effects. Click onsets land one frame after their on-screen action; library tails still ring below the bed. -->
+      <audio id="sfx-title-click" src="assets/audio/sfx-click.mp3" data-start="0.75" data-duration="0.366" data-track-index="15" data-volume="1.15"></audio>
+      <audio id="sfx-whoosh-title-to-cli" src="assets/audio/sfx-whoosh.mp3" data-start="7.102" data-duration="0.575" data-track-index="15" data-volume="0.66"></audio>
+      <audio id="sfx-cli-warm-pop" src="assets/audio/sfx-pop.mp3" data-start="10.212" data-duration="2.456" data-track-index="15" data-volume="0.82"></audio>
+      <audio id="sfx-cli-claims-click" src="assets/audio/sfx-click.mp3" data-start="11.688" data-duration="0.366" data-track-index="16" data-volume="1.15"></audio>
+      <audio id="sfx-cli-exec-click" src="assets/audio/sfx-click.mp3" data-start="13.288" data-duration="0.366" data-track-index="15" data-volume="1.1"></audio>
+      <audio id="sfx-cli-wake-chime" src="assets/audio/sfx-chime.mp3" data-start="20.068" data-duration="2.544" data-track-index="15" data-volume="1.4"></audio>
+      <audio id="sfx-cli-fork-pop" src="assets/audio/sfx-pop.mp3" data-start="26.762" data-duration="2.456" data-track-index="15" data-volume="0.82"></audio>
+      <audio id="sfx-whoosh-cli-to-ui" src="assets/audio/sfx-whoosh.mp3" data-start="28.802" data-duration="0.575" data-track-index="16" data-volume="0.66"></audio>
+      <audio id="sfx-ui-open-click" src="assets/audio/sfx-click.mp3" data-start="39.668" data-duration="0.366" data-track-index="15" data-volume="1.15"></audio>
+      <audio id="sfx-ui-run-click" src="assets/audio/sfx-click.mp3" data-start="42.288" data-duration="0.366" data-track-index="15" data-volume="1.1"></audio>
+      <audio id="sfx-ui-hibernate-click" src="assets/audio/sfx-click.mp3" data-start="44.588" data-duration="0.366" data-track-index="15" data-volume="1.1"></audio>
+      <audio id="sfx-ui-hostname-click" src="assets/audio/sfx-click.mp3" data-start="47.238" data-duration="0.366" data-track-index="15" data-volume="1.05"></audio>
+      <audio id="sfx-ui-wake-pop" src="assets/audio/sfx-pop.mp3" data-start="48.212" data-duration="2.456" data-track-index="15" data-volume="0.78"></audio>
+      <audio id="sfx-ui-checkpoint-pop" src="assets/audio/sfx-pop.mp3" data-start="52.862" data-duration="2.456" data-track-index="15" data-volume="0.74"></audio>
+      <audio id="sfx-ui-fork-chime" src="assets/audio/sfx-chime.mp3" data-start="55.968" data-duration="2.544" data-track-index="15" data-volume="1.35"></audio>
+      <audio id="sfx-ui-launch-click" src="assets/audio/sfx-click.mp3" data-start="64.438" data-duration="0.366" data-track-index="15" data-volume="1.15"></audio>
+      <audio id="sfx-ui-launched-pop" src="assets/audio/sfx-pop.mp3" data-start="64.992" data-duration="2.456" data-track-index="15" data-volume="0.78"></audio>
+      <audio id="sfx-ui-build-click" src="assets/audio/sfx-click.mp3" data-start="76.188" data-duration="0.366" data-track-index="15" data-volume="1.1"></audio>
+      <audio id="sfx-ui-template-pop" src="assets/audio/sfx-pop.mp3" data-start="78.032" data-duration="2.456" data-track-index="15" data-volume="0.78"></audio>
+      <audio id="sfx-whoosh-ui-to-engine" src="assets/audio/sfx-whoosh.mp3" data-start="78.741" data-duration="0.575" data-track-index="16" data-volume="0.62"></audio>
+      <audio id="sfx-engine-quota-click" src="assets/audio/sfx-click.mp3" data-start="80.538" data-duration="0.366" data-track-index="15" data-volume="1.05"></audio>
+      <audio id="sfx-engine-expire-pop" src="assets/audio/sfx-pop.mp3" data-start="87.812" data-duration="2.456" data-track-index="15" data-volume="0.72"></audio>
+      <audio id="sfx-engine-reconcile-click" src="assets/audio/sfx-click.mp3" data-start="90.988" data-duration="0.366" data-track-index="15" data-volume="1.05"></audio>
+      <audio id="sfx-whoosh-to-end" src="assets/audio/sfx-whoosh.mp3" data-start="95.141" data-duration="0.575" data-track-index="15" data-volume="0.66"></audio>
+      <audio id="sfx-end-chime" src="assets/audio/sfx-chime.mp3" data-start="95.268" data-duration="2.544" data-track-index="17" data-volume="1.4"></audio>
     </div>
     <script>
       window.__timelines = window.__timelines || {};
